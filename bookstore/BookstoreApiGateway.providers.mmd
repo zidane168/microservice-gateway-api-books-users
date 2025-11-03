@@ -1,0 +1,33 @@
+graph LR
+ BookstoreApiGatewayController-->BookstoreApiGatewayService
+ UsersService-->Symbol(USERS_CLIENT)
+ UsersController-->UsersService
+ BooksService-->Symbol(BOOKS_CLIENT)
+ Symbol(BOOKS_CLIENT)-->ClientConfigService
+ BooksController-->BooksService
+ ClientConfigService-->ConfigService
+ ConfigService-->Symbol(CONFIG_SERVICE)
+ VALIDATED_ENV_LOADER-->CONFIGURATION_TOKEN
+ subgraph BookstoreApiGatewayModule
+   BookstoreApiGatewayService
+   BookstoreApiGatewayController
+ end
+ subgraph UsersModule
+   UsersService
+   UsersController
+ end
+ subgraph ClientsModule
+   Symbol(USERS_CLIENT)
+ end
+ subgraph BooksModule
+   BooksService
+   Symbol(BOOKS_CLIENT)
+   BooksController
+ end
+ subgraph ClientConfigModule
+   ClientConfigService
+ end
+ subgraph ConfigModule
+   ConfigService
+   VALIDATED_ENV_LOADER
+ end
